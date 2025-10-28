@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports | Fixtures</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ff4d4d;
+      --accent-2:#ffd34d;
+      --accent-3:#ffee00;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body.light {
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#121212;
+      --accent:#800000;
+      --accent-2:#f4c430;
+      --accent-3:#f8f401;
+      --muted:#444;
+    }
+
+    * { box-sizing:border-box; transition:background 0.3s,color 0.3s; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a { text-decoration:none; font-weight:600; transition:0.3s; }
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+    a:hover { color:var(--accent-3); text-shadow:0 0 8px var(--accent-3); }
+
+    .container { max-width:var(--max-width); margin:auto; padding:20px; }
+
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+    }
+
+    .logo {
+      font-weight:900;
+      font-size:26px;
+      color:var(--accent);
+      letter-spacing:2px;
+    }
+    .logo span { color:var(--accent-2); }
+
+    nav a {
+      margin:0 10px;
+      font-weight:600;
+      position:relative;
+    }
+
+    nav a::after {
+      content:''; display:block; height:2px; background:var(--accent-2);
+      transition:width 0.3s; width:0; position:absolute; bottom:-4px; left:0;
+    }
+
+    nav a:hover::after { width:100%; }
+
+    .toggle-btn {
+      background:var(--card);
+      color:var(--accent-2);
+      border:2px solid var(--accent-2);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .toggle-btn:hover {
+      background:var(--accent-2);
+      color:#000;
+      box-shadow:0 0 10px var(--accent-2);
+    }
+
+    h2 {
+      color:var(--text);
+      font-size:24px;
+      border-left:5px solid var(--accent);
+      padding-left:10px;
+      margin-top:40px;
+      margin-bottom:20px;
+    }
+
+    .logo-container {
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .circle-img {
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid #000000;
+    }
+
+    /* 🏆 Fixture Layout */
+    .fixture-single {
+      max-width: 900px;
+      margin: 10px auto 50px auto;
+    }
+
+    .fixture-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 2px solid var(--accent-2);
+      border-radius: var(--radius);
+      padding: 15px 25px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .fixture-item {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 10px;
+      border-right: 1px solid var(--accent-2);
+    }
+
+    .fixture-item:last-child {
+      border-right: none;
+    }
+
+    .fixture-item h3 {
+      color: var(--accent-2);
+      font-size: 14px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .fixture-item p {
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      margin: 0;
+    }
+
+    .team-logo {
+      width:40px;
+      height:40px;
+      object-fit:cover;
+      border-radius:50%;
+      border:2px solid var(--accent-2);
+      margin-right:5px;
+      vertical-align:middle;
+    }
+
+    @media (max-width: 600px) {
+      .fixture-row { flex-direction: column; }
+      .fixture-item {
+        border-right: none;
+        border-bottom: 1px solid var(--accent-2);
+      }
+      .fixture-item:last-child { border-bottom: none; }
+    }
+
+    /* 🕒 Countdown Timer */
+    .countdown {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: var(--accent-3);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .countdown span {
+      display: inline-block;
+      min-width: 60px;
+      margin: 0 6px;
+      background: var(--card);
+      padding: 12px 10px;
+      border-radius: 10px;
+      border: 2px solid var(--accent-2);
+      color: var(--text);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      font-size: 1.3rem;
+      position: relative;
+    }
+
+    .countdown span::after {
+      content: attr(data-label);
+      display: block;
+      font-size: 0.7rem;
+      color: var(--accent-2);
+      margin-top: 2px;
+    }
+
+    footer {
+      padding:20px 0;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1><strong>Rubaga Sports</strong></h1>
+      </div>
+      <nav>
+        <a href="#home"><strong>Home</strong></a>
+        <a href="#about"><strong>About</strong></a>
+        <a href="#team"><strong>Team</strong></a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong></a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+
+    <!-- 🏆 UPCOMING FIXTURE -->
+    <h2>Upcoming Fixture</h2>
+
+    <section id="upcoming" class="fixture-single">
+      <div class="fixture-row">
+        <div class="fixture-item">
+          <h3>Match</h3>
+          <p>
+            <img src="ascenders_logo.jpg" alt="Ascenders Logo" class="team-logo">
+            Ascenders vs 
+            <img src="freshers_logo.jpg" alt="Freshers Logo" class="team-logo">
+            Freshers
+          </p>
+        </div>
+        <div class="fixture-item">
+          <h3>Date</h3>
+          <p>23/10/2025</p>
+        </div>
+        <div class="fixture-item">
+          <h3>Venue</h3>
+          <p>Lungujja Turf</p>
+        </div>
+        <div class="fixture-item">
+          <h3>Kickoff</h3>
+          <p>4:00 PM</p>
+        </div>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="countdown" id="countdown">
+        <span id="days" data-label="Days">00</span>
+        <span id="hours" data-label="Hours">00</span>
+        <span id="minutes" data-label="Minutes">00</span>
+        <span id="seconds" data-label="Seconds">00</span>
+      </div>
+      <p style="text-align:center; color:var(--accent-2); margin-top:5px;">Countdown to Kickoff</p>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Rubaga Sports Club. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // 🌗 Dark/Light Mode Toggle
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      modeToggle.textContent = document.body.classList.contains('light') ? '🌞 Light' : '🌙 Dark';
+    });
+
+    // 🕒 Countdown Timer
+    const kickoffDate = new Date("October 23, 2025 16:00:00").getTime();
+    const countdown = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = kickoffDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").textContent = String(days).padStart(2, '0');
+      document.getElementById("hours").textContent = String(hours).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, '0');
+
+      if (distance < 0) {
+        clearInterval(countdown);
+        document.getElementById("countdown").innerHTML = "🏁 Match Started!";
+      }
+    }, 1000);
+  </script>
+</body>
+</html>

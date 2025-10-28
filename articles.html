@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports | Articles</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #0f1724;
+      --text: #ffffff;
+      --accent: #ff4d4d;
+      --accent-2: #ffd34d;
+      --muted: #bbbbbb;
+      --radius: 14px;
+      --max-width: 1000px;
+      font-family: "Poppins", sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    /* LIGHT MODE */
+    body.light {
+      --bg: #ffffff;
+      --card: #f4f4f8;
+      --text: #121212;
+      --accent: #800000;
+      --accent-2: #f4c430;
+      --muted: #555555;
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .circle-img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-2);
+      object-fit: cover;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 22px;
+      color: var(--text); /* changed from var(--accent) to white text */
+    }
+
+    nav a {
+      margin: 0 8px;
+      color: var(--text);
+      font-weight: 600;
+      position: relative;
+      text-decoration: none;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--accent-2);
+      transition: width 0.3s;
+      width: 0;
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    .toggle-btn {
+      background: var(--card);
+      color: var(--accent-2);
+      border: 2px solid var(--accent-2);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: var(--accent-2);
+      color: #000;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      border: 2px solid var(--accent-2);
+      margin-bottom: 30px;
+      overflow: hidden;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .read-more-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.6s ease;
+    }
+
+    .read-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .read-more-btn:hover {
+      background: #e13b3b;
+    }
+
+    h2 {
+      border-left: 4px solid var(--accent);
+      padding-left: 8px;
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      padding: 20px 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @media (max-width: 700px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      nav {
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1 class="logo">Rubaga Sports</h1>
+      </div>
+       <nav>
+        <a href="#home"><strong>Home</strong></a>
+        <a href="#about"><strong>About</strong></a>
+        <a href="#team"><strong>Team</strong></a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong></a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+          <!-- ARTICLE 1 -->
+      <div class="card">
+        <h3>The Clash of Generations: Freshers vs Ascenders — History, Rivalry, and Redemption</h3>
+        <p class="meta"><i class="fas fa-calendar-alt"></i> Written on <strong>October 22, 2025</strong> by <strong>Mpungu Peter Clever</strong></p>
+        <div class="read-more-content" id="article1">
+         <article>
+            <h2><strong>Article on Freshers vs Ascenders 2025: History Repeated and Then Rewritten </strong></h2>
+  <p><em>By <strong>Mpungu Peter Clever</strong>, Sports Secretary, Rubaga – 31st UMUSU</em></p>
+  
+  <p>
+    The much-anticipated <strong>Freshers vs Ascenders campaign of 2025</strong> kicked off in grand style, marking yet another memorable chapter in the football rivalry that has defined Rubaga’s sporting spirit for years. On <strong>14th August 2025</strong>, the Freshers once again proved why history has always favored them — defeating the Ascenders in a thrilling opener that ended <strong>6–4</strong>.
+  </p>
+
+  <p>For the last five years, the Ascenders had never managed to beat the Freshers in their welcome match. Many assumed it was simply an act of courtesy, a friendly gesture to “welcome” the newcomers. But this year’s match proved otherwise — the Freshers didn’t win by luck or sympathy; they earned their victory through <strong>skill, teamwork, and determination</strong>.</p>
+
+  <p>Leading from the front was their captain, <strong>Ekou Jerry</strong>, who delivered a masterclass performance. With <strong>two assists and three goals</strong>, he inspired his team to a deserved victory. Another standout performer was <strong>Tukoome Raymond</strong>, a rising talent whose tireless effort and creativity on the pitch left the fans in awe. Together, they secured yet another historic win, keeping the Freshers’ <strong>unbeaten streak alive</strong> in their traditional opener.</p>
+
+  <p>However, pride and rivalry run deep in football. The Ascenders, unwilling to let history haunt them again, demanded a <strong>rematch</strong> — this time on their home turf in <strong>Lungujja</strong>, on <strong>4th September 2025</strong>. What followed was an absolute turnaround. The Ascenders came back <strong>stronger, hungrier, and more organized than ever before.</strong></p>
+
+  <p>In a stunning display of dominance, the Ascenders <strong>crushed the Freshers 9–2</strong>, silencing all critics who had written them off. <strong>Namanya Darius</strong> and <strong>Kateregga Mohammed (Athens)</strong> were the stars of the night, each netting <strong>hat-tricks</strong> and showcasing breathtaking teamwork. Their combination play, vision, and clinical finishing turned the match into a <strong>one-sided spectacle.</strong></p>
+
+  <p>Despite the heavy defeat, Freshers’ captain <strong>Ekou Jerry</strong> put up a brave fight, showing <strong>leadership and heart</strong> even as he suffered an injury in the second half. His commitment and resilience earned him the respect of both fans and opponents alike.</p>
+
+  <p>Notably, the Ascenders’ all-time top scorer, <strong>Clever</strong>, endured a night to forget. Once a fan favorite, he struggled to find form, missing several clear chances and appearing off pace. In a humble post-match statement, he apologized to supporters for his poor performance, promising to <strong>regain his form</strong> in the next fixtures. His honesty and accountability, even after a massive team win, reminded fans of the <strong>spirit that makes football more than just a game.</strong></p>
+
+  <p>In the end, the <strong>2025 Freshers vs Ascenders campaign</strong> delivered everything — <strong>drama, emotion, rivalry, and redemption.</strong> The Freshers extended their dominance in the opener, but the Ascenders roared back with vengeance in the rematch. It was truly a tale of <strong>history repeating itself — and then rewriting itself.</strong></p>
+</article>
+
+        </div>
+        <button class="read-more-btn" data-target="article1">
+          Read Full Article 
+        </button>
+      </div>
+
+      <!-- ARTICLE 2 -->
+      <div class="card">
+        <h3>Triumph & Unity: Rubaga Shines at the Inaugural Inter-Campus Sports Gala</h3>
+        <p class="meta"><i class="fas fa-calendar-alt"></i> Written on <strong>October 22, 2025</strong> by <strong>Mpungu Peter Clever</strong></p>
+        <div class="read-more-content" id="article2">
+          <article>
+  <h2><strong>Article on the Inaugural Inter-Campus Sports Gala</strong></h2>
+  <p><em>By <strong>Mpungu Peter Clever</strong>, Sports Secretary, Rubaga – 31st UMUSU</em></p>
+
+  <h3><strong>Appreciation & Acknowledgements</strong></h3>
+  <p>
+    The <strong>31st UMUSU Rubaga leadership</strong> extends heartfelt appreciation for the excellent organization and successful execution of the <strong>Annual Inter-Campus Sports Gala</strong>. Special thanks go to the <strong>Sports Secretariat</strong> for their commitment, teamwork, and collaboration with other secretariats that made this event a resounding success.
+  </p>
+
+  <p>
+    To the students—your <strong>massive turnout, passionate cheering,</strong> and <strong>unwavering support</strong> during every game were truly commendable. Gratitude also goes to <strong>Jamidah</strong>, the energetic leader of the cheerleaders, whose unmatched spirit lit up the entire event.
+  </p>
+
+  <p>
+    A special mention goes to our own <strong>Luxury Governor, Mickey Paul 10</strong>, whose presence—despite a tight schedule—was a true honor and reminder that <strong>Rubaga remains a top priority</strong>.
+  </p>
+
+  <p>
+    We sincerely apologize to anyone who may have experienced any inconvenience during the event. It was never our intention, and we humbly ask for your understanding. As humans, we acknowledge our imperfections, but each challenge helps us grow <strong>stronger and more prepared for future successes</strong>.
+  </p>
+
+  <h3><strong>Journey & Game Highlights</strong></h3>
+  <p>
+    <strong>Rubaga’s team</strong> set off at exactly <strong>8:00 a.m.</strong>, embarking on a <strong>one-hour-fifty-five-minute journey</strong> aboard the <strong>Bombardier</strong>, captained by <strong>Capt. Mugisha Leo</strong>.
+  </p>
+
+  <p>
+    The games began at <strong>11:30 a.m.</strong> with the host campus, <strong>Nkozi</strong>, launching the tournament. Rubaga’s first match was against <strong>Ngetta</strong>—and history was made as Rubaga secured its <strong>first inter-campus victory in five years</strong>. The win marked a proud and emotional moment for the entire Rubaga community.
+  </p>
+<h4><strong>Match Results</strong></h4>
+<table style="width:100%; border-collapse: collapse; margin-bottom: 15px;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid var(--accent-2); padding: 8px; background: var(--card); color: var(--accent);">Match</th>
+      <th style="border: 1px solid var(--accent-2); padding: 8px; background: var(--card); color: var(--accent);">Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">Ngeeta vs Rubaga</td>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">0 : 1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">Rubaga vs Masaka</td>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">0 : 2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">Rubaga vs Fortportal</td>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">1 : 1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">Nkozi vs Rubaga</td>
+      <td style="border: 1px solid var(--accent-2); padding: 8px;">0 : 0</td>
+    </tr>
+  </tbody>
+</table>
+
+
+  <p>
+    Rubaga concluded the tournament with <strong>five points</strong>—a strong performance that reflected <strong>growth, teamwork, and determination</strong>.
+  </p>
+
+  <h3><strong>Team & Leadership Recognition</strong></h3>
+  <p>
+    The success of the gala would not have been possible without the <strong>well-organized and visionary leadership</strong> of <strong>Hon. Mpungu Peter Clever</strong>, the Sports Secretary and embodiment of true sportsmanship.
+  </p>
+
+  <p>
+    Special recognition goes to <strong>Coach Latif Ali</strong> of <strong>UMU Saints Rubaga</strong>, whose <strong>tactical brilliance and dedication</strong> were instrumental throughout the campaign. His inspiring leadership deserves both appreciation and a tangible token of recognition.
+  </p>
+
+  <p>
+    The Secretariat was also empowered by <strong>Martin Lule</strong>, affectionately known as “<strong>the Big Man</strong>,” whose unwavering support and leadership kept the team motivated every step of the way.
+  </p>
+
+  <h3><strong>Key Matches & Observations</strong></h3>
+  <p>
+    The most anticipated clash was the <strong>inter-campus derby</strong> between <strong>Rubaga and Nkozi</strong>, ending in a <strong>goalless draw (0:0)</strong>. Despite Nkozi recruiting top players from the <strong>Masaza Cup</strong> and the <strong>University Football League (UFL)</strong>, Rubaga’s resilience and skill proved that determination can rival experience.
+  </p>
+
+  <p>
+    Many observers suggested that future selections for the <strong>UMU Saints UFL team</strong> should prioritize <strong>talent from Rubaga</strong>—a well-earned acknowledgment of the team’s exceptional performance.
+  </p>
+
+  <h3><strong>Standings & Future Insights</strong></h3>
+  <p>
+    <strong>UMU Rubaga</strong> proudly finished <strong>third overall</strong>, collecting one win, two draws, and a single loss. This solid showing demonstrated the <strong>potential and vision</strong> of the <strong>31st UMUSU Sports Secretariat</strong>.
+  </p>
+
+  <p>
+    During the post-match press briefing, <strong>Coach Latif</strong> described the campaign as a “<strong>training demonstration</strong>”, urging leadership to provide more resources and faith in the team. His words—“<strong>Let me cook, and wait for the final product</strong>”—encapsulated his confidence in Rubaga’s bright sporting future. He ended with his signature phrase: <strong>“Beera ku wolan.”</strong>
+  </p>
+
+  <h3><strong>Conclusion & Impact</strong></h3>
+  <p>
+    In Rubaga’s sporting history, this performance stands as the <strong>best ever recorded</strong>. The <strong>31st UMUSU leadership’s slogan, “The Change You Feel,”</strong> truly came to life—both in spirit and in results.
+  </p>
+
+  <p>
+    This event wasn’t just about competition; it was a <strong>celebration of unity, determination, and transformation</strong>. The Sports Secretariat proudly takes this as a milestone—a <strong>symbol of progress and excellence</strong>.
+  </p>
+
+  <p>
+    Rubaga has once again proven that with <strong>teamwork, commitment, and belief</strong>, the change can indeed be felt.
+  </p>
+</article>
+
+        </div>
+        <button class="read-more-btn" data-target="article2">
+          Read Full Article 
+        </button>
+      </div>
+
+    </section>
+  </div>
+
+   
+
+    <footer>
+      © 2025 Rubaga Sports (RS). All rights reserved.
+    </footer>
+  </div>
+  
+  <script>
+    // DARK/LIGHT MODE
+    const modeToggle = document.getElementById("modeToggle");
+    modeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("light");
+      modeToggle.textContent = document.body.classList.contains("light")
+        ? "🌞 Light"
+        : "🌙 Dark";
+    });
+
+    // READ MORE BUTTONS
+    document.querySelectorAll(".read-more-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        const expanded = target.style.maxHeight && target.style.maxHeight !== "0px";
+        if (expanded) {
+          target.style.maxHeight = "0";
+          btn.innerHTML = 'Read Full Article <i class="fas fa-chevron-down"></i>';
+        } else {
+          target.style.maxHeight = target.scrollHeight + "px";
+          btn.innerHTML = 'Read Less <i class="fas fa-chevron-up"></i>';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

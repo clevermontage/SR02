@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports | Rankings</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ff4d4d;
+      --accent-2:#ffd34d;
+      --accent-3:#ffee00;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    /* LIGHT MODE COLORS (Rubaga palette) */
+    body.light{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#121212;
+      --accent:#800000;
+      --accent-2:#f4c430;
+      --accent-3:#f8f401;
+      --muted:#444;
+    }
+
+    *{box-sizing:border-box;transition:background 0.3s,color 0.3s;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+
+    a:hover{color:var(--accent-3);text-shadow:0 0 8px var(--accent-3);}
+
+    .container{max-width:var(--max-width);margin:auto;padding:20px}
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+    }
+    .logo{
+      font-weight:900;
+      font-size:26px;
+      color:var(--accent);
+      letter-spacing:2px;
+    }
+    .logo span{color:var(--accent-2)}
+    nav a{
+      margin:0 10px;
+      font-weight:600;
+      position:relative;
+    }
+    nav a::after{
+      content:'';
+      display:block;
+      height:2px;
+      background:var(--accent-2);
+      transition:width 0.3s;
+      width:0;
+      position:absolute;
+      bottom:-4px;
+      left:0;
+    }
+    nav a:hover::after{width:100%;}
+
+    .toggle-btn{
+      background:var(--card);
+      color:var(--accent-2);
+      border:2px solid var(--accent-2);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .toggle-btn:hover{
+      background:var(--accent-2);
+      color:#000;
+      box-shadow:0 0 10px var(--accent-2);
+    }
+
+    section{margin-bottom:50px}
+    h2{
+      color:var(--text);
+      font-size:22px;
+      border-left:5px solid var(--accent);
+      padding-left:10px;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.2);
+      border:3px solid var(--accent-2);
+      margin-top:20px;
+    }
+
+    footer{
+      padding:20px 0;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .circle-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #000000;
+    }
+
+    /* TABLE STYLING */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      text-align: center;
+      border-bottom: 1px solid var(--accent-2);
+    }
+
+    th {
+      background: var(--accent);
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    tr:hover {
+      background: rgba(255, 211, 77, 0.1);
+      transition: 0.3s;
+    }
+
+    td {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media(max-width:700px){
+      table, thead, tbody, th, td, tr { display:block; }
+      thead tr { display:none; }
+      tr {
+        margin-bottom:15px;
+        border:2px solid var(--accent-2);
+        border-radius:10px;
+        padding:10px;
+      }
+      td {
+        text-align:left;
+        position:relative;
+        padding-left:50%;
+      }
+      td::before {
+        content: attr(data-label);
+        position:absolute;
+        left:10px;
+        width:45%;
+        font-weight:700;
+        color:var(--accent-2);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+       <div class="logo-container">
+          <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+          <h1><strong>Rubaga Sports</strong></h1>
+       </div>
+      <nav>
+        <a href="#home"><strong>Home</strong></a>
+        <a href="#about"><strong>About</strong></a>
+        <a href="#team"><strong>Team</strong></a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong></a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+  </div>
+
+  <!-- RANKINGS SECTION -->
+  <section id="rankings" class="container">
+    <div class="card">
+      <h2> Welcome to the Official Rankings Zone </h2>
+      <p>
+        Hey <strong>Rubaga Sports Fans!</strong> 👋  
+        Welcome to the heartbeat of excitement — <strong>the Rankings Zone!</strong>  
+        This is where your votes, cheers, and player submissions come to life.  
+        The rankings below are updated based on your submissions from the <strong>Fans Zone and Players Status</strong>
+        so if you haven’t voted for your <em>favourite player</em> or <em>Player of the Match</em> yet,  
+        hurry and do so to keep the energy alive and your favourites climbing the leaderboard!  
+        <br><br>
+        Stay tuned — the table will be updated <strong>after every match</strong> once all votes are tallied.  
+        Keep cheering, keep sharing, and let’s crown the next <strong>Player of the Semester</strong> and <strong>Player of the Year!</strong> 
+        
+      </p>
+
+      <!-- Rankings Table -->
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Points</th>
+            <th>Votes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label="Name"></td>
+            <td data-label="Position"></td>
+            <td data-label="Points"></td>
+            <td data-label="Votes"></td>
+          </tr>
+          <tr>
+            <td data-label="Name"></td>
+            <td data-label="Position"></td>
+            <td data-label="Points"></td>
+            <td data-label="Votes"></td>
+          </tr>
+          <tr>
+            <td data-label="Name"></td>
+            <td data-label="Position"></td>
+            <td data-label="Points"></td>
+            <td data-label="Votes"></td>
+          </tr>
+          <tr>
+            <td data-label="Name"></td>
+            <td data-label="Position"></td>
+            <td data-label="Points"></td>
+            <td data-label="Votes"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Rubaga Sports (RS). All rights reserved.
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('modeToggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        toggle.textContent = document.body.classList.contains('light')
+          ? '☀️ Light'
+          : '🌙 Dark';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports</title>
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #0f1724;
+      --text: #ffffff;
+      --accent: #ff4d4d;
+      --accent-2: #ffd34d;
+      --accent-3: #ffee00;
+      --muted: #ffffff;
+      --radius: 14px;
+      --max-width: 1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body.light {
+      --bg: #ffffff;
+      --card: #ffffff;
+      --text: #121212;
+      --accent: #800000;
+      --accent-2: #f4c430;
+      --accent-3: #f8f401;
+      --muted: #444;
+    }
+
+    * { box-sizing: border-box; transition: background 0.3s, color 0.3s; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; font-weight: 600; transition: 0.3s; }
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+    a:hover { color: var(--accent-3); text-shadow: 0 0 8px var(--accent-3); }
+
+    .container { max-width: var(--max-width); margin: auto; padding: 20px; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .logo-container { display: flex; align-items: center; gap: 15px; }
+    .circle-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #000;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    nav a {
+      margin: 0 10px;
+      font-weight: 600;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      height: 2px;
+      background: var(--accent-2);
+      transition: width 0.3s;
+      width: 0;
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    .toggle-btn {
+      background: var(--card);
+      color: var(--accent-2);
+      border: 2px solid var(--accent-2);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .toggle-btn:hover {
+      background: var(--accent-2);
+      color: #000;
+      box-shadow: 0 0 10px var(--accent-2);
+    }
+
+    section { margin-bottom: 50px; }
+
+    h2 {
+      color: var(--text);
+      font-size: 22px;
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.2);
+      border: 3px solid var(--accent-2);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover { transform: translateY(-6px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4); }
+
+    .card h3 { margin: 0 0 8px 0; color: var(--accent); }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    .more-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background: #ff4d4d;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .more-btn:hover { background: #e13b3b; transform: scale(1.05); }
+
+    .countdown {
+      margin-top: 15px;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--accent-2);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 10px;
+    }
+
+    footer {
+      padding: 20px 0;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .logo-container { width: 100%; justify-content: center; }
+      nav { flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+      .toggle-btn { align-self: center; margin-top: 10px; }
+      h2 { font-size: 18px; }
+      .card p { font-size: 13px; }
+      .container { padding: 12px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1><strong>Rubaga Sports</strong></h1>
+      </div>
+
+      <nav>
+        <a href="#home"><strong>Home</strong></a>
+        <a href="#about"><strong>About</strong></a>
+        <a href="#team"><strong>Team</strong></a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong></a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+
+    <section id="fans" style="margin-top:40px;">
+      <h2>Welcome Fans! 🎉</h2>
+      <div class="card">
+        <p>
+          Thank you for supporting our event! ⚽ Your votes matter. Submit your favorite players and choose your
+          <strong>Player of the Match</strong>.  
+          This helps shape the rankings, and your favorites might even win the
+          <strong>Player of the Semester</strong> or <strong>Player of the Year</strong> awards!
+          <br><br>
+          Keep in mind, there are specific criteria for winning, which we'll post in the
+          <strong>Rankings Blog</strong>. Stay tuned for more updates and surprises!
+        </p>
+        
+
+        <a id="voteButton" href="https://docs.google.com/forms/d/e/1FAIpQLSeqQrlLX7vsShT-Egch9s8HJNZGHmxUcZ1EML6gJODnu78awA/viewform?usp=header" 
+           target="_blank" class="more-btn">
+          Submit Your Vote 📝
+        </a>
+
+        <p id="timer"></p>
+        <p style="font-size:12px; margin-top:8px; color:var(--muted);">
+          Note: Please submit your school email for a valid entry. <br>
+          Note: Votes have to be submitted in 24hrs for accuracy.
+        </p>
+      </div>
+    </section>
+  </div>
+<!----
+<section id="team" class="container">
+  <div class="card">
+    <h2>👋Here We Go : Matchday Glory – Player & Fans’ Man of the Match </h2>
+</h2>
+
+    <div style="display:flex; justify-content:center; align-items:flex-start; gap:20px; flex-wrap:nowrap; margin:40px auto; max-width:1000px; text-align:center;">
+      
+      <div style="flex:1;">
+        <img src="ChatGPT Image Oct 24, 2025, 01_06_40 AM.png" 
+             alt="Rubaga Sports Team Photo" 
+             style="width:90%; height:550px; object-fit:cover; border-radius:var(--radius); margin-bottom:15px;">
+        <h2 style="color:var(--accent-2); font-weight:900;">MAN OF THE MATCH <br><p>Peter Clever</p> </h2> 
+      </div>
+
+      <div style="flex:1;">
+        <img src="ChatGPT Image Oct 24, 2025, 01_06_40 AM.png" 
+             alt="Rubaga Sports Team Photo" 
+             style="width:90%; height:550px; object-fit:cover; border-radius:var(--radius); margin-bottom:15px;">
+        <h2 style="color:var(--accent-2); font-weight:900;">FANS' MAN OF THE MATCH <br><p>Peter Clever</p></h2>
+      </div>
+
+    </div>
+  </div>
+</section>--->
+
+
+  <footer>
+    © 2025 Rubaga Sports (RS). All rights reserved.
+  </footer>
+
+ <script>
+  // --- THEME TOGGLE ---
+  const toggle = document.getElementById('modeToggle');
+  toggle.addEventListener('click', () => {
+    document.body.classList.toggle('light');
+    toggle.textContent = document.body.classList.contains('light') ? '☀️ Light' : '🌙 Dark';
+  });
+
+  // --- COUNTDOWN TIMER (24hrs) ---
+  const countdownElement = document.getElementById('timer');
+  const voteButton = document.getElementById('voteButton');
+
+  // To start a new countdown, set the target time manually below when the match ends
+  // Example: 24 hours from now
+  const startCountdown = false; // Set to true when you want to enable it
+  const endTime = new Date().getTime() + 24 * 60 * 60 * 1000; // 24 hours
+
+  if (startCountdown) {
+    const timer = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = endTime - now;
+
+      if (distance <= 0) {
+        clearInterval(timer);
+        countdownElement.textContent = "Voting Closed ⛔";
+        voteButton.textContent = "Voting Closed";
+        voteButton.style.background = "gray";
+        voteButton.style.pointerEvents = "none";
+        return;
+      }
+
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdownElement.textContent =
+        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+  } else {
+    countdownElement.textContent = "⏸ Timer not active — enabled after match ends.";
+  }
+</script>
+
+</body>
+</html>

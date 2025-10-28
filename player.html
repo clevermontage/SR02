@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rubaga Sports | Player Spotlight</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ffd34d;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body.light{
+      --bg:#ffffff;
+      --card:#f9f9f9;
+      --text:#121212;
+      --accent:#800000;
+      --muted:#444;
+    }
+
+    *{box-sizing:border-box; transition: background 0.3s, color 0.3s;}
+    body{margin:0; background:var(--bg); color:var(--text); line-height:1.6; padding:20px;}
+
+    a{text-decoration:none; font-weight:600; transition:0.3s;}
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+    a:hover{color:var(--accent); text-shadow:0 0 8px var(--accent);}
+
+    .container{max-width:var(--max-width); margin:auto; padding:20px;}
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+    }
+    .logo-container{display:flex; align-items:center; gap:15px;}
+    .circle-img{width:60px; height:60px; border-radius:50%; object-fit:cover; border:5px solid #000;}
+    .logo{font-weight:900; font-size:26px; color:var(--accent); letter-spacing:2px;}
+    nav a{margin:0 10px; font-weight:600; position:relative;}
+    nav a::after{
+      content:'';
+      display:block;
+      height:2px;
+      background:var(--accent);
+      width:0;
+      position:absolute;
+      bottom:-4px; left:0;
+      transition: width 0.3s;
+    }
+    nav a:hover::after{width:100%;}
+
+    .toggle-btn{
+      background:var(--card);
+      color:var(--accent);
+      border:2px solid var(--accent);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .toggle-btn:hover{
+      background:var(--accent);
+      color:#000;
+      box-shadow:0 0 10px var(--accent);
+    }
+
+    h2, h3{color:var(--accent); margin-top:30px;}
+    p{margin:10px 0; line-height:1.5; color:var(--muted);}
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.2);
+      margin-bottom:20px;
+      border:3px solid var(--accent);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin:15px 0;
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    th, td{
+      padding:12px;
+      border:1px solid var(--accent);
+      text-align:left;
+      color:var(--muted);
+      min-height:35px;
+    }
+    th{background:var(--card); color:var(--accent); font-weight:700;}
+
+    @media(max-width:768px){
+      table, th, td{font-size:13px;}
+      img{max-width:150px;}
+    }
+
+    footer{
+      padding:20px 0;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1 class="logo">Rubaga Sports</h1>
+      </div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#team">Team</a>
+        <a href="#events">Matches</a>
+        <a href="#news">News</a>
+        <a href="#join">Join Club</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+
+    <section class="card" id="intro">
+      <h2>👋 Welcome to the Player Spotlight Zone</h2>
+      <p>Meet your <strong>favourite player of the week</strong> — a star both on and off the pitch!  
+      Each week, <strong>Rubaga Sports</strong> brings you closer to the heartbeat of the game through a special  
+      <strong>Question and Answer interview</strong> that lets you discover more about their lifestyle, training habits,  
+      and inspirations beyond football.</p>
+      <p>Don’t forget to head over to the <strong>Fans Zone</strong> and submit your favourite player!  
+      The one with the most fan votes gets featured right here — so keep cheering, keep voting,  
+      and get ready to know your heroes on a deeper level.</p>
+    </section>
+
+    <!--<section class="card" id="spotlight">
+      <h2>🎓 Player Spotlight</h2>
+      <img src="player-photo.jpg" alt="Player Photo">
+
+      <h3>Bio Data</h3>
+      <table>
+        <tr><th>Full Name</th><td>John Kato</td></tr>
+        <tr><th>Nickname</th><td>J-Kat</td></tr>
+        <tr><th>Date of Birth</th><td>15 March 2002</td></tr>
+        <tr><th>Year of Study</th><td>3rd Year</td></tr>
+        <tr><th>Course of Study</th><td>Information Technology</td></tr>
+        <tr><th>Faculty/Department</th><td>Faculty of Science</td></tr>
+        <tr><th>Position on the Team</th><td>Midfielder</td></tr>
+        <tr><th>Preferred Foot</th><td>Right</td></tr>
+        <tr><th>Jersey Number</th><td>8</td></tr>
+        <tr><th>Hometown/District</th><td>Kampala</td></tr>
+      </table>
+
+      <h3>Football Journey</h3>
+      <table>
+        <tr><th>When did you start playing football?</th><td>Age 8 at local club</td></tr>
+        <tr><th>What inspired you to join your university team?</th><td>Love for competition and growth</td></tr>
+        <tr><th>Which teams/schools did you play for before?</th><td>St. Mary’s College, Kampala United Academy</td></tr>
+        <tr><th>Challenges balancing academics and football?</th><td>Time management and exam stress</td></tr>
+        <tr><th>Most memorable match at university?</th><td>Championship final vs. Makerere Stars</td></tr>
+        <tr><th>Most proud tournament/game?</th><td>Inter-university Cup 2024</td></tr>
+      </table>
+
+      <h3>Academic & Personal Life</h3>
+      <table>
+        <tr><th>Balancing class and training?</th><td>Strict daily schedule, early morning sessions</td></tr>
+        <tr><th>Lecturer/course giving the hardest time?</th><td>Data Structures & Algorithms</td></tr>
+        <tr><th>Skills from football helping studies?</th><td>Teamwork, discipline, focus</td></tr>
+        <tr><th>Who motivates/supports you most?</th><td>Coach Latif Ali & family</td></tr>
+        <tr><th>Future career goals?</th><td>Software Developer & professional footballer</td></tr>
+      </table>
+
+      <h3>Thank You Note</h3>
+      <p>Thank you for sharing your journey with us! Your dedication on the pitch and in academics inspires everyone.  
+      A big thank you to all fans — your support is the heartbeat of Rubaga Sports! Keep cheering and making us proud!</p>
+    </section>--->
+
+  </div>
+
+  
+
+  <footer>
+    © 2025 Rubaga Sports (RS). All rights reserved.
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('modeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      toggle.textContent = document.body.classList.contains('light') ? '☀️ Light' : '🌙 Dark';
+    });
+  </script>
+
+</body>
+</html>

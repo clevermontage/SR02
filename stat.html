@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ff4d4d;
+      --accent-2:#ffd34d;
+      --accent-3:#ffee00;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+    body.light{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#121212;
+      --accent:#800000;
+      --accent-2:#f4c430;
+      --accent-3:#f8f401;
+      --muted:#444;
+    }
+    *{box-sizing:border-box; transition: background 0.3s, color 0.3s;}
+    body{ margin:0; background:var(--bg); color:var(--text); line-height:1.6; }
+    a{text-decoration:none;font-weight:600;transition:0.3s;}
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+    a:hover{color:var(--accent-3); text-shadow:0 0 8px var(--accent-3);}
+    .container{max-width:var(--max-width);margin:auto;padding:20px}
+    header{ display:flex; justify-content:space-between; align-items:center; padding:16px 0; flex-wrap: wrap; }
+    .logo{font-weight:900;font-size:26px;color:var(--accent);letter-spacing:2px;}
+    .logo span{color:var(--accent-2)}
+    nav{display:flex;gap:15px;flex-wrap: wrap;}
+    nav a{ margin:0 5px; font-weight:600; position:relative; }
+    nav a::after{ content:'';display:block;height:2px;background:var(--accent-2); transition:width 0.3s;width:0;position:absolute;bottom:-4px;left:0; }
+    nav a:hover::after{width:100%;}
+    .toggle-btn{ background:var(--card); color:var(--accent-2); border:2px solid var(--accent-2); padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer; transition:0.3s; }
+    .toggle-btn:hover{ background:var(--accent-2); color:#000; box-shadow:0 0 10px var(--accent-2); }
+    section{margin-bottom:50px}
+    h2, h3, h4{ margin-top:0; margin-bottom:10px; }
+    h2{ color:var(--text); font-size:24px; border-left:5px solid var(--accent); padding-left:10px; }
+    h3{ color:var(--accent-2); font-size:20px; margin-top:30px; }
+    h4{ color:var(--accent-3); font-size:18px; margin-top:20px; }
+    .card{ background:var(--card); border-radius:var(--radius); padding:20px; box-shadow:0 6px 22px rgba(0,0,0,0.2); border:3px solid var(--accent-2); text-align:left; }
+    footer{ padding:20px 0; text-align:center; color:var(--muted); border-top:1px solid rgba(255,255,255,0.1); }
+    .logo-container {display:flex;align-items:center;gap:15px;}
+    .circle-img {width:60px;height:60px;border-radius:50%;object-fit:cover;border:5px solid #000000;}
+    /* TABLE STYLES */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13px;
+      border: 2px solid var(--accent-2);
+      box-shadow: 0 6px 22px rgba(0,0,0,0.2);
+      border-radius: var(--radius);
+      overflow: hidden;
+      table-layout: fixed;
+      word-wrap: break-word;
+    }
+    th, td { border: 1px solid var(--accent-2); padding: 10px 6px; text-align: center; vertical-align: middle; white-space: normal; }
+    th { background: var(--accent); color: #fff; font-weight: 700; }
+    tr:nth-child(even) { background-color: rgba(255,255,255,0.05); }
+    tr:hover { background-color: rgba(255,255,255,0.1); }
+    caption { caption-side: top; font-weight: bold; margin-bottom: 10px; color: var(--accent-2); text-transform: uppercase; letter-spacing: 1px; font-size: 16px; }
+    @media (max-width: 768px) {
+      table { font-size: 11px; }
+      th, td { padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+     <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1><strong>Rubaga Sports</strong></h1>
+     </div>
+    <nav>
+      <a href="#home"><strong>Home</strong></a>
+      <a href="#about"><strong>About</strong></a>
+      <a href="#team"><strong>Team</strong></a>
+      <a href="#events"><strong>Matches</strong></a>
+      <a href="#news"><strong>News</strong></a>
+      <a href="#join"><strong>Join Club</strong></a>
+      <a href="#contact"><strong>Contact</strong></a>
+    </nav>
+    <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+  </header>
+
+  <!-- WELCOME SECTION -->
+  <section id="welcome">
+    <div class="card">
+      <h2>📊 Welcome to Player Statistics</h2>
+      <p>
+        We are excited to bring you the latest updates on our players’ performances at Rubaga Sports.  
+        Player statistics are tracked across two types of campaigns: <strong>Domestic</strong> — matches played within campus against fellow students, and <strong>Foreign</strong> — matches against teams from other localities.  
+      </p>
+      <p>
+        Points are awarded based on overall performance, including goals scored, assists, defensive contributions, discipline, teamwork, and general impact on the game.  
+      </p>
+      <p>
+        Players with the highest points in each campaign will be recognized and awarded for their outstanding contributions and excellence on the field.
+      </p>
+    </div>
+
+    <h3>Campaign Statistics</h3>
+
+    <!-- DOMESTIC CAMPAIGN TABLES -->
+    <table>
+      <caption>Domestic Campaign - Games, Goals, Cards</caption>
+      <thead>
+        <tr>
+          <th>Player Name</th>
+          <th>Matches Played</th>
+          <th>Goals</th>
+          <th>Assists</th>
+          <th>Red Cards</th>
+          <th>Yellow Cards</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Domestic Campaign - Chances, MOTM, Saves</caption>
+      <thead>
+        <tr>
+          <th>Player Name</th>
+          <th>Chances Created</th>
+          <th>FMOTM</th>
+          <th>MOTM</th>
+          <th>Saves</th>
+          <th>Clean Sheets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <!-- FOREIGN CAMPAIGN TABLES -->
+    <table>
+      <caption>Foreign Campaign - Games, Goals, Cards</caption>
+      <thead>
+        <tr>
+          <th>Player Name</th>
+          <th>Matches Played</th>
+          <th>Goals</th>
+          <th>Assists</th>
+          <th>Red Cards</th>
+          <th>Yellow Cards</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <table>
+      <caption>Foreign Campaign - Chances, MOTM, Saves</caption>
+      <thead>
+        <tr>
+          <th>Player Name</th>
+          <th>Chances Created</th>
+          <th>FMOTM</th>
+          <th>MOTM</th>
+          <th>Saves</th>
+          <th>Clean Sheets</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PLAYER OF THE SEMESTER SCORING SYSTEM -->
+  <section>
+    <h3>Player of the Semester - Points System</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Stat / Action</th>
+          <th>Domestic Points</th>
+          <th>Foreign Points</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Goals</td><td>+2</td><td>+4</td></tr>
+        <tr><td>Assists</td><td>+1</td><td>+2</td></tr>
+        <tr><td>Games Played</td><td>+1</td><td>+1</td></tr>
+        <tr><td>Big Chances Created</td><td>+1</td><td>+1</td></tr>
+        <tr><td>Saves (Goalkeepers)</td><td>+1</td><td>+1</td></tr>
+        <tr><td>Keeper Goal</td><td>+5</td><td>+6</td></tr>
+        <tr><td>Keeper Assist</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Clean Sheet (GK & Defence)</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Defender Goal</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Defender Assist</td><td>+2</td><td>+3</td></tr>
+        <tr><td>Yellow Card</td><td>−1</td><td>−1</td></tr>
+        <tr><td>Red Card</td><td>−2</td><td>−2</td></tr>
+        <tr><td>Achievements / Trophies</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Captain</td><td>+2</td><td>+2</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PERFORMANCE BONUS TABLES -->
+  <section>
+    <h3>Player Performance Bonuses</h3>
+
+    <!-- Forwards -->
+    <table>
+      <caption>⚽ Forwards Bonus</caption>
+      <thead>
+        <tr><th>Performance Level</th><th>Domestic Bonus</th><th>Foreign Bonus</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Brace (2 goals in a game)</td><td>+1</td><td>+2</td></tr>
+        <tr><td>Hat-trick (3 goals)</td><td>+2</td><td>+3</td></tr>
+        <tr><td>4 goals in a game</td><td>+3</td><td>+4</td></tr>
+        <tr><td>5–8 goals in a game</td><td>+4</td><td>+5</td></tr>
+        <tr><td>9+ goals in a game</td><td>+5</td><td>+6</td></tr>
+        <tr><td>Defensive clearance off the line</td><td>+3</td><td>+4</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Midfielders -->
+    <table>
+      <caption>🟢 Midfielders Bonus</caption>
+      <thead>
+        <tr><th>Performance Level</th><th>Domestic Bonus</th><th>Foreign Bonus</th></tr>
+     
+      </thead>
+      <tbody>
+        <tr><td>2+ Assists in one game</td><td>+1</td><td>+2</td></tr>
+        <tr><td>3+ Assists in a game</td><td>+2</td><td>+3</td></tr>
+        <tr><td>Goal + Assist combo in same match</td><td>+1</td><td>+2</td></tr>
+        <tr><td>5+ Key passes / chances created</td><td>+1</td><td>+2</td></tr>
+        <tr><td>Defensive clearance off the line</td><td>+2</td><td>+3</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Defenders -->
+    <table>
+      <caption>🛡️ Defenders Bonus</caption>
+      <thead>
+        <tr><th>Performance Level</th><th>Domestic Bonus</th><th>Foreign Bonus</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Clean sheet + Goal</td><td>+2</td><td>+3</td></tr>
+        <tr><td>2+ Clean sheets in a row</td><td>+2</td><td>+3</td></tr>
+        <tr><td>3+ Clean sheets in a row</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Goal + Assist in same match</td><td>+1</td><td>+2</td></tr>
+        <tr><td>Defensive clearance off the line</td><td>+1</td><td>+2</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Goalkeepers -->
+    <table>
+      <caption>🧤 Goalkeepers Bonus</caption>
+      <thead>
+        <tr><th>Performance Level</th><th>Domestic Bonus</th><th>Foreign Bonus</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Clean sheet + 5+ saves</td><td>+2</td><td>+3</td></tr>
+        <tr><td>Clean sheet + penalty save</td><td>+3</td><td>+4</td></tr>
+        <tr><td>3 consecutive clean sheets</td><td>+3</td><td>+4</td></tr>
+        <tr><td>Goal or Assist</td><td>+2</td><td>+3</td></tr>
+        <tr><td>Penaty Save</td><td>+2</td><td>+3</td></tr>
+      </tbody>
+    </table>
+
+  </section>
+</div>
+
+<footer>
+  © 2025 Rubaga Sports (RS). All rights reserved.
+</footer>
+
+<script>
+  const toggle = document.getElementById('modeToggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      toggle.textContent = document.body.classList.contains('light')
+        ? '☀️ Light'
+        : '🌙 Dark';
+    });
+  }
+</script>
+</body>
+</html>

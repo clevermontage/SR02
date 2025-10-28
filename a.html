@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rubaga Sports | Player Spotlight</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ffd34d;  
+      --muted:#ffffff; 
+      --radius:12px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    body.light{
+      --bg:#ffffff;
+      --card:#f9f9f9;
+      --text:#121212;
+      --accent:#800000;  
+      --muted:#444;
+    }
+
+    body{
+      background:var(--bg);
+      color:var(--text);
+      margin:0;
+      padding:20px;
+      transition: all 0.3s ease;
+    }
+
+    h2, h3{
+      color:var(--accent);
+      margin-top:30px;
+    }
+
+    p{margin:10px 0; line-height:1.5; color:var(--muted);}
+
+    img{
+      border-radius:var(--radius);
+      max-width:200px;
+      display:block;
+      margin:10px 0;
+    }
+
+    .card{
+      background:var(--card);
+      padding:20px;
+      border-radius:var(--radius);
+      margin-bottom:20px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.3);
+    }
+
+    table{
+      width:100%;
+      border-collapse: collapse;
+      margin:15px 0;
+      background:var(--card);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+
+    th, td{
+      padding:12px;
+      border:1px solid var(--accent);
+      text-align:left;
+      color:var(--muted);
+      min-height:35px; 
+    }
+
+    th{
+      background:var(--card);  
+      color:var(--accent);
+      font-weight:700;
+    }
+
+    .toggle-btn{
+      background:var(--card);
+      color:var(--accent);
+      border:2px solid var(--accent);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      margin-bottom:20px;
+    }
+
+    .toggle-btn:hover{
+      background:var(--accent);
+      color:#000;
+      box-shadow:0 0 10px var(--accent);
+    }
+
+    @media(max-width:768px){
+      table, th, td{
+        font-size:13px;
+      }
+      img{
+        max-width:150px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+
+  <h2>🎓 Player Spotlight</h2>
+  <p>Meet one of our outstanding university football players as they share their journey on and off the pitch.</p>
+
+  <div class="card">
+    <img src="./player-photo.jpg" alt="Player Photo">
+
+    <h3>Bio Data</h3>
+    <table>
+      <tr><th>Full Name</th><td>John Kato</td></tr>
+      <tr><th>Nickname</th><td>J-Kat</td></tr>
+      <tr><th>Date of Birth</th><td>15 March 2002</td></tr>
+      <tr><th>Year of Study</th><td>3rd Year</td></tr>
+      <tr><th>Course of Study</th><td>Information Technology</td></tr>
+      <tr><th>Faculty/Department</th><td>Faculty of Science</td></tr>
+      <tr><th>Position on the Team</th><td>Midfielder</td></tr>
+      <tr><th>Preferred Foot</th><td>Right</td></tr>
+      <tr><th>Jersey Number</th><td>8</td></tr>
+      <tr><th>Hometown/District</th><td>Kampala</td></tr>
+    </table>
+
+    <h3>Football Journey</h3>
+    <table>
+      <tr><th>When did you start playing football?</th><td>Age 8 at local club</td></tr>
+      <tr><th>What inspired you to join your university team?</th><td>Love for competition and growth</td></tr>
+      <tr><th>Which teams/schools did you play for before?</th><td>St. Mary’s College, Kampala United Academy</td></tr>
+      <tr><th>Challenges balancing academics and football?</th><td>Time management and exam stress</td></tr>
+      <tr><th>Most memorable match at university?</th><td>Championship final vs. Makerere Stars</td></tr>
+      <tr><th>Most proud tournament/game?</th><td>Inter-university Cup 2024</td></tr>
+    </table>
+
+    <h3>Academic & Personal Life</h3>
+    <table>
+      <tr><th>Balancing class and training?</th><td>Strict daily schedule, early morning sessions</td></tr>
+      <tr><th>Lecturer/course giving the hardest time?</th><td>Data Structures & Algorithms</td></tr>
+      <tr><th>Skills from football helping studies?</th><td>Teamwork, discipline, focus</td></tr>
+      <tr><th>Who motivates/supports you most?</th><td>Coach Latif Ali & family</td></tr>
+      <tr><th>Future career goals?</th><td>Software Developer & professional footballer</td></tr>
+    </table>
+
+    <h3>Training & Team Experience</h3>
+    <table>
+      <tr><th>Describe your training routine</th><td>Daily drills, gym, tactical sessions</td></tr>
+      <tr><th>Team spirit at university?</th><td>Strong, collaborative, supportive</td></tr>
+      <tr><th>Funniest teammate?</th><td>Stuart Ouma</td></tr>
+      <tr><th>Who pushes you hardest?</th><td>Captain Darius Namanya</td></tr>
+      <tr><th>Advice for first-year students?</th><td>Stay consistent, practice hard, and respect coaches</td></tr>
+    </table>
+
+    <h3>Lifestyle & Favorites</h3>
+    <table>
+      <tr><th>Favorite food on campus?</th><td>Matooke with groundnut sauce</td></tr>
+      <tr><th>Favorite football club (local/international)?</th><td>Kampala City Stars / Manchester United</td></tr>
+      <tr><th>Favorite football player?</th><td>Lionel Messi</td></tr>
+      <tr><th>Song before a game?</th><td>"Eye of the Tiger" by Survivor</td></tr>
+      <tr><th>Off-pitch hobby?</th><td>Reading tech blogs and playing chess</td></tr>
+    </table>
+
+    <h3>Fun & Fan Connection</h3>
+    <table>
+      <tr><th>Funniest/most embarrassing moment?</th><td>Tripping over own shoelaces during a goal attempt</td></tr>
+      <tr><th>One thing fans don’t know?</th><td>Secretly practices free kicks every night</td></tr>
+      <tr><th>Feeling when fans chant your name?</th><td>Exciting, motivating, proud</td></tr>
+      <tr><th>Swap positions with teammate?</th><td>Goalkeeper for one game, just for fun</td></tr>
+      <tr><th>Message to fans & students?</th><td>Keep supporting us! Your cheers give us energy!</td></tr>
+    </table>
+
+    <h3>Thank You Note</h3>
+    <p>Thank you for sharing your journey with us! Your dedication on the pitch and in academics inspires everyone.  
+       A big thank you to all fans — your support is the heartbeat of Rubaga Sports! Keep cheering and making us proud!</p>
+  </div>
+
+  <footer>
+    © 2025 Rubaga Sports (RS). All rights reserved.
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('modeToggle');
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      toggle.textContent = document.body.classList.contains('light') ? '☀️ Light' : '🌙 Dark';
+    });
+  </script>
+
+</body>
+</html>

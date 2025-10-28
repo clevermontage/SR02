@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports </title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ff4d4d;
+      --accent-2:#ffd34d;
+      --accent-3:#ffee00;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    /* LIGHT MODE COLORS (Rubaga palette) */
+    body.light{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#121212;
+      --accent:#800000;   /* Maroon */
+      --accent-2:#f4c430; /* Yellow gold */
+      --accent-3:#f8f401; /* Green */
+      --muted:#444;
+    }
+
+    *{box-sizing:border-box;transition:background 0.3s,color 0.3s;}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+    }
+    /* Navbar link color depending on mode */
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+
+    a:hover{color:var(--accent-3);text-shadow:0 0 8px var(--accent-3);}
+
+    .container{max-width:var(--max-width);margin:auto;padding:20px}
+
+    /* HEADER */
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+    }
+    .logo{
+      font-weight:900;
+      font-size:26px;
+      color:var(--accent);
+      letter-spacing:2px;
+    }
+    .logo span{color:var(--accent-2)}
+    nav a{
+      margin:0 10px;
+      font-weight:600;
+      position:relative;
+    }
+    nav a::after{
+      content:'';
+      display:block;
+      height:2px;
+      background:var(--accent-2);
+      transition:width 0.3s;
+      width:0;
+      position:absolute;
+      bottom:-4px;
+      left:0;
+    }
+    nav a:hover::after{width:100%;}
+
+    /* TOGGLE BUTTON */
+    .toggle-btn{
+      background:var(--card);
+      color:var(--accent-2);
+      border:2px solid var(--accent-2);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .toggle-btn:hover{
+      background:var(--accent-2);
+      color:#000;
+      box-shadow:0 0 10px var(--accent-2);
+    }
+
+    section{margin-bottom:50px}
+    h2{
+      color:var(--text);
+      font-size:22px;
+      border-left:5px solid var(--accent);
+      padding-left:10px;
+    }
+
+    /* HERO */
+    .hero{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+      background:var(--card);
+      padding:30px;
+      border-radius:var(--radius);
+      text-align:center;
+      box-shadow:0 6px 22px rgba(0,0,0,0.3);
+    }
+    .hero-banner{
+      height:300px;
+      background-image: url("./imagea.jpg");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      border-radius:var(--radius);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:32px;
+      font-weight:800;
+      text-shadow:0 3px 12px #000;
+      color:#fff;
+    }
+    .hero-links{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .hero-links button{
+      padding:12px 18px;
+      border-radius:10px;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      border:none;
+      color:#071127;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .hero-links button:hover{
+      transform:scale(1.07);
+      box-shadow:0 0 10px var(--accent-2);
+    }
+
+    /* GRID */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:20px;
+    }
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.2);
+      transition:transform 0.3s, box-shadow 0.3s;
+      border:3px solid var(--accent-2);
+    }
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 10px 28px rgba(0,0,0,0.4);
+    }
+    .card h3{margin:0 0 8px 0;color:var(--accent)}
+    .card p{color:var(--muted);font-size:14px}
+    .card button{
+      padding:8px 12px;
+      border:none;
+      border-radius:8px;
+      background:var(--accent-3);
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      margin-top:8px;
+      transition:0.3s;
+    }
+    .card button:hover{
+      background:var(--accent);
+      color:#fff;
+      transform:scale(1.05);
+    }
+
+    footer{
+      padding:20px 0;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+    .more-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #ff4d4d;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background 0.3s;
+    }
+    .more-btn:hover {
+      background: #e13b3b;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .circle-img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #000000;
+    }
+
+    .icon-row {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 20px;
+    }
+
+    .icon-row a i {
+      color: #ff4d4d;
+      transition: transform 0.3s, color 0.3s;
+    }
+
+    .icon-row a i:hover {
+      transform: scale(1.2);
+      color: #e13b3b;
+    }
+  </style>
+</head>
+<body>
+ <div class="container">
+    <header>
+       <div class="logo-container">
+    <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+    <h1> <strong>Rubaga Sports </strong> </h1>
+  </div>
+      <nav>
+        <a href="#home"><strong>Home</strong> </a>
+        <a href="#about"><strong>About</strong> </a>
+        <a href="#team"><strong>Team</strong> </a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong> </a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+
+<!-- TEAM SECTION -->
+<section id="team" class="container">
+  <div class="card">
+    <h2>👋 Welcome to the Team Zone</h2>
+    <img src="P1188097.jpg" alt="Rubaga Sports Team Photo" style="width:100%;border-radius:var(--radius);margin-bottom:15px;">
+    <p>
+  <strong>Meet the unstoppable heartbeat of Rubaga Sports</strong> a force of passion, pride, and pure determination.  
+  In this photo stands more than just a team  it’s a brotherhood molded by sweat, sacrifice, and the unshakable spirit of champions.  
+</p>
+
+<p>
+  At the helm is <strong>Coach Latif Ali</strong>, the mastermind whose leadership has transformed raw talent into a symphony of discipline, unity, and purpose.  
+  Every command, every drill, every victory bears his mark : the mark of excellence.  
+</p>
+
+<p>
+  These players don’t just play football, they <em>live</em> it. They fight for every ball, every goal, every dream.  
+  Each match tells a story of courage; each celebration echoes the heartbeat of Rubaga itself.  
+</p>
+
+<p>
+  Together, they represent more than a club, they represent a movement. A symbol of hope, pride, and power.  
+  This is <strong>Rubaga Sports</strong> where legends rise, dreams ignite, and the fire never fades.  
+</p>
+
+     
+  </div>
+</section>
+
+
+    
+
+    <footer>
+      © 2025 Rubaga Sports (RS). All rights reserved.
+    </footer>
+  
+  
+  <script>
+    const toggle = document.getElementById('modeToggle');
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        toggle.textContent = document.body.classList.contains('light')
+          ? '☀️ Light'
+          : '🌙 Dark';
+      });
+    }
+  </script>
+</body>
+</html>

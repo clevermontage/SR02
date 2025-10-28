@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rubaga Sports | Upcoming </title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    :root {
+      --bg:#0b1020;
+      --card:#0f1724;
+      --text:#ffffff;
+      --accent:#ff4d4d;
+      --accent-2:#ffd34d;
+      --accent-3:#ffee00;
+      --muted:#ffffff;
+      --radius:14px;
+      --max-width:1200px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    body.light {
+      --bg:#ffffff;
+      --card:#ffffff;
+      --text:#121212;
+      --accent:#800000;
+      --accent-2:#f4c430;
+      --accent-3:#f8f401;
+      --muted:#444;
+    }
+
+    * { box-sizing:border-box; transition:background 0.3s,color 0.3s; }
+
+    body {
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+
+    a { text-decoration:none; font-weight:600; transition:0.3s; }
+    body:not(.light) nav a { color: #fff; }
+    body.light nav a { color: #000; }
+    a:hover { color:var(--accent-3); text-shadow:0 0 8px var(--accent-3); }
+
+    .container { max-width:var(--max-width); margin:auto; padding:20px; }
+
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 0;
+    }
+
+    .logo {
+      font-weight:900;
+      font-size:26px;
+      color:var(--accent);
+      letter-spacing:2px;
+    }
+    .logo span { color:var(--accent-2); }
+
+    nav a {
+      margin:0 10px;
+      font-weight:600;
+      position:relative;
+    }
+
+    nav a::after {
+      content:'';
+      display:block;
+      height:2px;
+      background:var(--accent-2);
+      transition:width 0.3s;
+      width:0;
+      position:absolute;
+      bottom:-4px;
+      left:0;
+    }
+
+    nav a:hover::after { width:100%; }
+
+    .toggle-btn {
+      background:var(--card);
+      color:var(--accent-2);
+      border:2px solid var(--accent-2);
+      padding:8px 12px;
+      border-radius:10px;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .toggle-btn:hover {
+      background:var(--accent-2);
+      color:#000;
+      box-shadow:0 0 10px var(--accent-2);
+    }
+
+    section { margin-bottom:50px; }
+    h2 {
+      color:var(--text);
+      font-size:22px;
+      border-left:5px solid var(--accent);
+      padding-left:10px;
+    }
+
+    .card {
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:0 6px 22px rgba(0,0,0,0.2);
+      border:3px solid var(--accent-2);
+    }
+
+    .card:hover {
+      transform:none;
+      box-shadow:0 10px 28px rgba(0,0,0,0.4);
+    }
+
+    .card p { color:var(--muted); font-size:14px; }
+
+    footer {
+      padding:20px 0;
+      text-align:center;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo-container {
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .circle-img {
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      object-fit:cover;
+      border:5px solid #000000;
+    }
+
+    /* POSTER IMAGE STYLE */
+    .poster-img {
+      display:block;
+      margin:25px auto;
+      max-width:50%;
+      border-radius:14px;
+      box-shadow:0 6px 22px rgba(0, 0, 0, 0.4);
+      border:3px solid var(--accent-2);
+      cursor:pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .poster-img:hover {
+      transform:scale(1.03);
+    }
+
+    /* LIGHTBOX OVERLAY */
+    .lightbox {
+      display:none;
+      position:fixed;
+      z-index:1000;
+      left:0;
+      top:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.85);
+      justify-content:center;
+      align-items:center;
+    }
+
+    .lightbox img {
+      max-width:90%;
+      max-height:90%;
+      border-radius:14px;
+      border:3px solid var(--accent-2);
+    }
+
+    .lightbox.active {
+      display:flex;
+    }
+
+    /* Style the Read More button */
+#readMoreBtn {
+  background: #ff0000; /* Maroon Red */
+  color: #fff;
+  border: 2px solid #ff0000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#readMoreBtn:hover {
+  background: #eeff00; /* Slightly brighter maroon on hover */
+  border-color: #eeff00;
+  color: #000000;
+  box-shadow: 0 0 8px #a52a2a;
+}
+  </style>
+</head>
+
+<body>
+ <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="imageb.jpg" alt="Rubaga Sports Logo" class="circle-img">
+        <h1><strong>Rubaga Sports</strong></h1>
+      </div>
+      <nav>
+        <a href="#home"><strong>Home</strong></a>
+        <a href="#about"><strong>About</strong></a>
+        <a href="#team"><strong>Team</strong></a>
+        <a href="#events"><strong>Matches</strong></a>
+        <a href="#news"><strong>News</strong></a>
+        <a href="#join"><strong>Join Club</strong></a>
+        <a href="#contact"><strong>Contact</strong></a>
+      </nav>
+      <button class="toggle-btn" id="modeToggle">🌙 Dark</button>
+    </header>
+
+
+
+
+    <body>
+  <div class="container" style="display:flex; justify-content:center; align-items:left; height:80vh;">
+    <section class="card" style="text-align:left; max-width:1500px;">
+     <h2 style="font-size:28px; color:var(--accent); text-transform:uppercase;">🚨 OOPS NO EVENT SCHEDULED 🚨</h2>
+<p style="font-size:18px; color:var(--muted); margin-top:20px; line-height:1.8;">
+  Attention all fans! At this moment, there are <strong>no confirmed events</strong> on the horizon. 
+  But don’t despair — something <strong>epic, unforgettable, and mind blowing</strong> is coming soon!  
+  <br><br>
+  Stay alert, stay excited, and keep your eyes glued to our updates because the moment we announce the next big clash, 
+  you’ll want to be first in line to witness the action, thrills, and glory that await.  
+  <br><br>
+  
+</p>
+<p style="margin-top:25px; font-weight:bold; color:var(--accent-2); font-size:20px;">
+  Stay tuned, stay hyped — the next adventure is on its way! 
+</p>
+
+    </section>
+  </div>
+</body>
+
+ <!--- 
+
+    🏆 ARTICLE SECTION
+    🏆 ARTICLE SECTION WITH READ MORE BUTTON 
+<section id="events" class="card">
+  <h2>Freshers vs Ascenders – The Decider Awaits</h2>
+
+  Short Description 
+  <p id="articlePreview">
+    Two unforgettable clashes, one epic decider… <strong>who will emerge victorious?</strong>.
+    Fans are eager to see who will take the crown in this epic battle.
+  </p>
+
+  <!-- Full Article (Initially Hidden) 
+  <div id="fullArticle" style="display:none;">
+   <p> 
+    The tension is rising, the rivalry is rekindled, and the countdown has begun. On <strong>23rd October 2025</strong>, all 
+    roads will lead to <strong>Lungujja</strong>, where the long-standing football feud between the <strong>Freshers</strong> 
+    and the <strong>Ascenders</strong> will reach its ultimate climax. 
+  </p> 
+    
+  <p> 
+    After two unforgettable encounters earlier this season, both teams have everything to prove.The Freshers stunned the Ascenders 
+    in the first campaign on 14th August 2025, securing a 6–4 victory led by their captain <strong>Ekou Jerry</strong>, whose brilliance
+     on the pitch sealed yet another historical triumph for the newcomers. But when the Ascenders called for revenge on 4th September 
+     2025 at their home ground, they responded in brutal fashion, demolishing the Freshers 9–2 in a performance that shook the rivalry 
+     to its core. 
+    </p>
+    
+    <!-- 🖼️ POSTER IMAGE 
+    <img src="derby.jpg" alt="Freshers vs Ascenders Decider Poster" class="poster-img" id="posterImage">
+
+   <p> 
+    Now, the stage is set for the deciding match — the game that will settle the score once and for all. Interestingly, this final 
+    showdown was requested by the Freshers themselves, a clear sign that they are eager to reclaim their lost pride. The Ascenders 
+    didn’t hesitate to accept the challenge, confident and ready to defend their home glory once again. </p> <p> The <strong>poster
+    is out</strong>, the excitement is spreading fast, and anticipation is at an all-time high. Fans from both sides are already 
+    buzzing across Rubaga, debating who will take the crown in this epic battle of generations. Will the Freshers rise again and 
+    rewrite history, or will the Ascenders assert their dominance? </p> <p> All eyes will be on <strong>Lungujja</strong> this 
+    Thursday, <strong>23rd October 2025</strong>, as the giants collide in what promises to be a thrilling and emotional 
+    decider — a match not just for pride, but for legacy. 
+    </p>
+  </div>
+
+  <!-- Read More Button 
+  <button id="readMoreBtn" class="toggle-btn" style="margin-top:15px;">Read More</button>
+</section>
+
+    <!-- LIGHTBOX (for enlarged image) 
+    <div class="lightbox" id="lightbox">
+      <img src="" alt="Poster Preview">
+    </div>
+
+    <footer>
+      <p>&copy; 2025 Rubaga Sports Club. All Rights Reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    // 🌗 Toggle Dark/Light Mode
+    const modeToggle = document.getElementById('modeToggle');
+    modeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      modeToggle.textContent = document.body.classList.contains('light') ? '🌞 Light' : '🌙 Dark';
+    });
+
+    // 🖼️ Lightbox Image Viewer
+    const lightbox = document.getElementById('lightbox');
+    const poster = document.getElementById('posterImage');
+    const lightboxImg = lightbox.querySelector('img');
+
+    poster.addEventListener('click', () => {
+      lightboxImg.src = poster.src;
+      lightbox.classList.add('active');
+    });
+
+    lightbox.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+
+      const readMoreBtn = document.getElementById('readMoreBtn');
+  const fullArticle = document.getElementById('fullArticle');
+
+  readMoreBtn.addEventListener('click', () => {
+    if (fullArticle.style.display === "none") {
+      fullArticle.style.display = "block";
+      readMoreBtn.textContent = "Read Less";
+    } else {
+      fullArticle.style.display = "none";
+      readMoreBtn.textContent = "Read More";
+    }
+  });
+    </script> ---->
+    
+</body>
+</html>
